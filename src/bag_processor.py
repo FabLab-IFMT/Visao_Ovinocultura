@@ -9,6 +9,7 @@ import os
 def process_bag(bag_path: str, output_dir: str):
     output_dir = Path(output_dir)
     (output_dir / "depth").mkdir(parents=True, exist_ok=True)
+    (output_dir / "generatedIR").mkdir(parents=True, exist_ok=True)
     (output_dir / "generatedRGB").mkdir(parents=True, exist_ok=True)
     (output_dir / "depth_aligned").mkdir(parents=True, exist_ok=True)  # NOVO: pasta para depth alinhado
 
@@ -55,7 +56,7 @@ def process_bag(bag_path: str, output_dir: str):
     ir_idx = 0
     rgb_idx = 0
 
-    # alinhador de depth para color
+    # NOVO: alinhador de depth para color
     align = rs.align(rs.stream.color)
 
     try:
@@ -92,8 +93,9 @@ def process_bag(bag_path: str, output_dir: str):
 
             # RGB (alinhado)
             if color_frame:
-                color_img = np.asanyarray(color_frame.get_data())  # Já está em BGR
-                cv2.imwrite(str(output_dir / "generatedRGB" / f"{rgb_idx:06d}.png"), color_img)
+                color_img = np.asanyarray(color_frame.get_data())  # Está em RGB
+                color_img_bgr = cv2.cvtColor(color_img, cv2.COLOR_RGB2BGR)
+                cv2.imwrite(str(output_dir / "generatedRGB" / f"{rgb_idx:06d}.png"), color_img_bgr)
                 rgb_idx += 1
 
     except RuntimeError:
