@@ -1,6 +1,6 @@
 numpy
 opencv-python
-open3d
+#open3d
 pyrealsense2
 ultralytics
 tqdm
